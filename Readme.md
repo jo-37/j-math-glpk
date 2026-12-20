@@ -1,0 +1,460 @@
+# math/glpk
+
+J interface to the GNU Linear Programming Kit
+# Introduction
+This is an interface from J to the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) (GLPK) library.
+It uses an implementation from [GNU Octave](https://octave.org/) to orchestrate all the required actions to solve an (integer, mixed) linear program with a single function call.
+
+# Installation
+## Prerequisites
+
+Install the GLPK library and development files from [source](https://www.gnu.org/software/glpk/) or using your system's package manager.
+(On Debian Linux: libglpk40 and libglpk-dev)
+
+## Download
+Get `math/glpk` from GitHub:
+```sh
+git clone https://github.com/jo-37/j-math-glpk.git
+```
+## Compile Interface
+Go to the `src` folder in the downloaded repository and compile/link the wrapper library.
+Then copy the generated library to the `addons/math` folder.
+### Linux and alike
+```sh
+gcc -shared -o libglpkwrap.so glpk_aoi.c -lglpk
+```
+### Darwin
+tbd
+### Windows
+tbd
+
+
+## Install J addon
+Use the J installer
+```j
+install 'github:jo-37/j-math-glpk'
+```
+or manually copy `glpk.ijs` into the `addons/math` folder.
+
+# Usage
+Solve a linear program using the GNU GLPK library.
+
+The LP can be of the form
+```
+    [ min | max ] C'*x
+    subject to
+
+    A*x [ "=" | "<=" | ">=" ] b
+      x >= LB
+      x <= UB
+```
+
+In J:
+```j
+load 'math/glpk'
+coinsert 'glpk'
+
+'status xopt fopt lambda redcost' =: glpk c;a;b;lb;ub;ctype;vtype;sense
+```
+
+## Arguments
+
+- c
+
+    A n-sized list containing the objective function coefficients.
+
+- a
+
+    A (n x m) matrix containing the constraints coefficients.
+
+- b
+
+    A m-sized list containing the right-hand side value for each constraint
+    in the constraint matrix.
+
+- lb
+
+    A n-sized list containing the lower bound on each of the variables.
+
+- ub
+
+    A n-sized list containing the upper bound on each of the variables.
+
+- ctype
+
+    A m-sized list containing the sense of each constraint in the
+    constraint matrix.
+    Each element of the array may be one of the following
+    values
+
+    - 1 (GLP\_FR)
+
+        A free (unbounded) constraint (the constraint is ignored).
+
+    - 2 (GLP\_LO)
+
+        An inequality constraint with a lower bound.
+
+    - 3 (GLP\_UP)
+
+        An inequality constraint with an upper bound.
+
+    - 4 (GLP\_DB)
+
+        An inequality constraint with equal lower and upper bounds.
+
+    - 5 (GLP\_FX)
+
+        An equality constraint.
+
+- vartype
+
+    A n-sized list containing the types of the variables.
+
+    - 1 (GLP\_CV)
+
+        A continuous variable.
+
+    - 2 (GLP\_IV)
+
+        An integer variable.
+
+    - 3 (GLP\_BV)
+
+        A binary variable.
+        Lower and upper bound are ignored and set to zero resp. one.
+
+Lists are forced to the size defined by the matrix a.
+Longer lists are truncated and shorter lists are extended (cycled).
+A single value may be provided if all elements of a list shall have the same value.
+
+- sense
+    - 1 (GLP\_MIN)
+
+        Minimize the objective function.
+
+    - 2 (GLP\_MAX)
+
+        Maximize the objective function.
+
+- param (optional left argument)
+
+    An array of key/value pairs with any of following keys used to define the behavior
+    of solver. Missing options take on default values, so you
+    only need to set the values that you wish to change from the default.
+
+    `('key1';val1), ... ,: ('keyN';valN)`
+
+    Integer parameters:
+
+    - msglev (default: 1)
+
+        Level of messages output by solver routines:
+
+        - 0 (GLP\_MSG\_OFF)
+
+            No output.
+
+        - 1 (GLP\_MSG\_ERR)
+
+            Error and warning messages only.
+
+        - 2 (GLP\_MSG\_ON)
+
+            Normal output.
+
+        - 3 (GLP\_MSG\_ALL)
+
+            Full output (includes informational messages).
+
+        - 4 (GLP\_MSG\_DBG)
+
+            Debug output.
+
+    - scale (default: 16)
+
+        Scaling option. The values can be combined with the bitwise
+        OR operator and may be the following:
+
+        - 1 (GLP\_SF\_GM)
+
+            Geometric mean scaling.
+
+        - 16 (GLP\_SF\_EQ)
+
+            Equilibration scaling.
+
+        - 32 (GLP\_SF\_2N)
+
+            Round scale factors to power of two.
+
+        - 64 (GLP\_SF\_SKIP)
+
+            Skip if problem is well scaled.
+
+        Alternatively, a value of 128 (GLP\_SF\_AUTO) may be also spec-
+        ified, in which case the routine chooses the scaling options
+        automatically.
+
+    - dual (default: 1)
+
+        Simplex method option:
+
+        - 1 (GLP\_PRIMAL)
+
+            Use two-phase primal simplex.
+
+        - 2 (GLP\_DUALP)
+
+            Use two-phase dual simplex, and if it fails, switch
+            to the primal simplex.
+
+        - 3 (GLP\_DUAL)
+
+            Use two-phase dual simplex.
+
+    - price (default: 0x22)
+
+        Pricing option (for both primal and dual simplex):
+
+        - 0x11 (GLP\_PT\_STD)
+
+            Textbook pricing.
+
+        - 0x22 (GLP\_PT\_PSE)
+
+            Steepest edge pricing.
+
+    - itlim (default: intmax)
+
+        Simplex iterations limit. It is decreased by one each time
+        when one simplex iteration has been performed, and reaching
+        zero value signals the solver to stop the search.
+
+    - outfrq (default: 200)
+
+        Output frequency, in iterations. This parameter specifies how
+        frequently the solver sends information about the solution to
+        the standard output.
+
+    - branch (default: 4)
+
+        Branching technique option (for MIP only):
+
+        - 1 (GLP\_BR\_FFV)
+
+            First fractional variable.
+
+        - 2 (GLP\_BR\_LFV)
+
+            Last fractional variable.
+
+        - 3 (GLP\_BR\_MFV)
+
+            Most fractional variable.
+
+        - 4 (GLP\_BR\_DTH)
+
+            Heuristic by Driebeck and Tomlin.
+
+        - 5 (GLP\_BR\_PCH)
+
+            Hybrid pseudocost heuristic.
+
+    - btrack (default: 4)
+
+        Backtracking technique option (for MIP only):
+
+        - 1 (GLP\_BT\_DFS)
+
+            Depth first search.
+
+        - 2 (GLP\_BT\_BFS)
+
+            Breadth first search.
+
+        - 3 (GLP\_BT\_BLB)
+
+            Best local bound.
+
+        - 4 (GLP\_BT\_BPH)
+
+            Best projection heuristic.
+
+    - presol (default: 1)
+
+        If this flag is set, the simplex solver uses the built-in LP
+        presolver. Otherwise the LP presolver is not used.
+
+    - lpsolver (default: 1)
+
+        Select which solver to use. If the problem is a MIP problem
+        this flag will be ignored.
+
+        - 1 Revised simplex method.
+
+        - 2 Interior point method.
+
+    - rtest (default: 0x22)
+
+        Ratio test technique:
+
+        - 0x11 (GLP\_RT\_STD)
+
+            Standard ("textbook").
+
+        - 0x22 (GLP\_RT\_HAR)
+
+            Harris' two-pass ratio test.
+
+        - 0x33 (GLP\_RT\_FLIP)
+
+            long-step (flip-flop) ratio test
+
+    - tmlim (default: intmax)
+
+        Searching time limit, in milliseconds.
+
+    - outdly (default: 0)
+
+        Output delay, in seconds. This parameter specifies how long
+        the solver should delay sending information about the solution
+        to the standard output.
+
+    Real parameters:
+
+    - tolbnd (default: 1e-7)
+
+        Relative tolerance used to check if the current basic solution
+        is primal feasible. It is not recommended that you change
+        this parameter unless you have a detailed understanding of
+        its purpose.
+
+    - toldj (default: 1e-7)
+
+        Absolute tolerance used to check if the current basic solution
+        is dual feasible. It is not recommended that you change this
+        parameter unless you have a detailed understanding of its
+        purpose.
+
+    - tolpiv (default: 1e-10)
+
+        Relative tolerance used to choose eligible pivotal elements of
+        the simplex table. It is not recommended that you change
+        this parameter unless you have a detailed understanding of
+        its purpose.
+
+    - objll (default: -INFINITY)
+
+        Lower limit of the objective function. If the objective function
+        reaches this limit and continues decreasing, the solver stops
+        the search. This parameter is used in the dual simplex method
+        only.
+
+    - objul (default: INFINITY)
+
+        Upper limit of the objective function. If the objective function
+        reaches this limit and continues increasing, the solver stops
+        the search. This parameter is used in the dual simplex only.
+
+    - tolint (default: 1e-5)
+
+        Relative tolerance used to check if the current basic solution
+        is integer feasible. It is not recommended that you change
+        this parameter unless you have a detailed understanding of
+        its purpose.
+
+    - tolobj (default: 1e-7)
+
+        Relative tolerance used to check if the value of the objective
+        function is not better than in the best known integer feasi-
+        ble solution. It is not recommended that you change this
+        parameter unless you have a detailed understanding of its
+        purpose.
+
+Output values:
+
+- status Status of the optimization.
+    - 1 (GLP\_UNDEF)
+
+        Solution status is undefined.
+
+    - 2 (GLP\_FEAS)
+
+        Solution is feasible.
+
+    - 3 (GLP\_INFEAS)
+
+        Solution is infeasible.
+
+    - 4 (GLP\_NOFEAS)
+
+        Problem has no feasible solution.
+
+    - 5 (GLP\_OPT)
+
+        Solution is optimal.
+
+    - 6 (GLP\_UNBND)
+
+        Problem has no unbounded solution.
+
+- xopt
+
+    The optimizer (the value of the decision variables at the optimum).
+
+- fopt
+
+    The optimum value of the objective function.
+
+- lambda
+
+    Dual variables.
+
+- redcost
+
+    Reduced Costs.
+
+
+# EXAMPLES
+
+## A standard case
+
+A modified example from the GLPK documentation, with an extra variable
+to avoid a square matrix:
+```
+    Maximize
+     obj: + 10 x_1 + 6 x_2 + 4 x_3 - x_4
+
+    Subject To
+     r_1: + x_1 + x_2 + x_3 + x_4 <= 100
+     r_2: + 10 x_1 + 4 x_2 + 5 x_3 + x_4 <= 600
+     r_3: + 2 x_1 + 2 x_2 + 6 x_3 + x_4 <= 300
+```
+The solution is straightforward:
+```j
+  load 'math/glpk'
+
+  ]'status xopt fopt lambda redcost' =: ('msglev';2) glpk 10 6 4 1;(1 1 1 1 , 10 4 5 1 ,: 2 2 6 1);100 600 300; 2; 3; 0; _; 1
+┌─┬───────────────────┬───────┬──────────────────┬───────────────┐
+│5│33.3333 66.6667 0 0│733.333│3.33333 0.666667 0│0 0 _2.66667 _3│
+└─┴───────────────────┴───────┴──────────────────┴───────────────┘
+```
+
+# COPYRIGHT AND LICENSE
+
+Copyright 2026 Jörg Sommrey
+
+This library is free software; you may redistribute it and/or
+modify it under the terms of the GNU GENERAL PUBLIC LICENSE Version 3.
+See COPYING.
+
+# SEE ALSO
+
+The Octave Manual:
+[https://docs.octave.org/latest/Linear-Programming.html](https://docs.octave.org/latest/Linear-Programming.html)
+
+The GNU Linear Programming Kit:
+[https://www.gnu.org/software/glpk/](https://www.gnu.org/software/glpk/)
+
+The GLPK reference manual is included in the GLPK distribution.
