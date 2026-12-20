@@ -19,15 +19,70 @@ git clone https://github.com/jo-37/j-math-glpk.git
 ## Compile Interface
 Go to the `src` folder in the downloaded repository and compile/link the wrapper library.
 Then copy the generated library to the `addons/math` folder.
-### Linux and alike
-```sh
+## Building from source
+
+### Linux
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+or simply:
+```bash
 gcc -shared -o libglpkwrap.so glpk_aoi.c -lglpk
 ```
-### Darwin
-tbd
-### Windows
-tbd
+The resulting shared library will be named `libglpk.so`.
 
+
+### Windows
+**!!Untested!!**
+#### Requirements
+
+- [CMake](https://cmake.org/download/) 3.16 or newer
+- A C compiler (GCC, Clang, or MSVC)
+- The development files for `glpk`
+
+Using Visual Studio (MSVC):
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
+```
+
+Using MinGW-w64:
+
+```bash
+cmake -S . -B build -G "MinGW Makefiles"
+cmake --build build --config Release
+```
+
+The resulting DLL will be located in the build directory.
+
+### macOS
+**!!Untested!!**
+#### Requirements:
+- Xcode Command Line Tools
+- CMake 3.16 or newer
+- The development package for `baz` (e.g. installed via Homebrew)
+
+Install the build tools if necessary:
+
+```bash
+xcode-select --install
+brew install cmake
+```
+
+Build the library:
+
+```bash
+cmake -S . -B build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_PREFIX_PATH="$(brew --prefix)"
+
+cmake --build build
+```
+
+The resulting dynamic library will be located at `build/libglpkwrap.dylib`.
 
 ## Install J addon
 Use the J installer
