@@ -1,6 +1,6 @@
 CAPTION =: 'GLPK'
 VERION =: '0.0.1'
-FOLDER =: 'math'
+FOLDER =: 'math/glpk'
 FILES =: 0 : 0
 glpk.ijs
 )
