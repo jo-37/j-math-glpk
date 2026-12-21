@@ -5,7 +5,7 @@ J interface to the GNU Linear Programming Kit
 This is an interface from J to the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) (GLPK) library.
 It uses an implementation from [GNU Octave](https://octave.org/) to orchestrate all actions that are required to solve an (integer, mixed) linear program with a single function call.
 
-The addon `math/simplexnr` is part of the addons library and is easier to be used.
+Consider using the addon `math/simplexnr` - which is part of the addons library - before trying to install `math/glpk`.
 For a standard linear program, `math/simplexnr` will probably be the better choice (unless `math/glpk` has already been installed).
 
 Benefits from using `math/glpk` over `math/simplexnr` are:
@@ -18,11 +18,10 @@ In some cases it _may_ make a problem description simpler.
 - GLPK is capable of solving integer or mixed linear programs, which
 is probably the crucial difference to a pure simplex implementation.
 
-It's my second activity on Octave's GLPK interface.
-Some time ago I managed to connect Perl's [PDL}(https://pdl.perl.org/)
+It's my second activity on reusing Octave's GLPK interface.
+Some time ago I managed to connect Perl's [PDL](https://pdl.perl.org/)
 to GLPK in the very same manner.
 See [`PDL::Opt::GLPK`](https://github.com/jo-37/pdl-opt-glpk).
-Actually, the PDL integration was easy to adopt to J.
 # Installation
 The installation of `math/glpk` requires some manual steps on all platforms.
 ## Prerequisites
@@ -32,7 +31,7 @@ Install the GLPK library and development files from [source](https://www.gnu.org
 For Debian Linux, the packages are named `libglpk40` and `libglpk-dev`.
 Packages for other distributions, as well as Windows or Mac packages seem to be available.
 
-## Install J addon
+## Install the J addon
 Use the J installer
 ```j
 install 'github:jo-37/j-math-glpk'
@@ -59,7 +58,7 @@ cp build/libglpkwrap.so <J_BASE_DIR>/addons/math/glpk/
 ```
 or simply:
 ```bash
-gcc -shared -o libglpkwrap.so glpk_aoi.c -lglpk
+gcc -shared -fPIC -o libglpkwrap.so glpk_aoi.c -lglpk
 cp libglpkwrap.so <J_BASE_DIR>/addons/math/glpk/
 ```
 
@@ -76,7 +75,7 @@ Using Visual Studio (MSVC):
 ```powershell
 cmake -S . -B build
 cmake --build build --config Release
-cp 'build\glpwrap.dll' '<J_BASE_DIR>\math\glpk'
+cp 'build\glpkwrap.dll' '<J_BASE_DIR>\math\glpk'
 ```
 
 Using MinGW-w64:
@@ -84,7 +83,7 @@ Using MinGW-w64:
 ```bash
 cmake -S . -B build -G "MinGW Makefiles"
 cmake --build build --config Release
-cp 'build\glpwrap.dll' '<J_BASE_DIR>\math\glpk'
+cp 'build\glpkwrap.dll' '<J_BASE_DIR>\math\glpk'
 ```
 
 ### macOS
