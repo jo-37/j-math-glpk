@@ -6,7 +6,7 @@ This is an interface from J to the [GNU Linear Programming Kit](https://www.gnu.
 It uses an implementation from [GNU Octave](https://octave.org/) to orchestrate all actions that are required to solve an (integer, mixed) linear program with a single function call.
 
 The addon `math/simplexnr` is part of the addons library and is easier to be used.
-For a standard linear program, `simplexnr` is probably a better choice.
+For a standard linear program, `math/simplexnr` will probably be the better choice (unless `math/glpk` has already been installed).
 
 Benefits from using `math/glpk` over `math/simplexnr` are:
 
@@ -14,15 +14,23 @@ Benefits from using `math/glpk` over `math/simplexnr` are:
 This does not add any functionality, as the ranges may be expressed as constraints as well.
 In some cases it _may_ make a problem description simpler.
 - The solution of the dual problem as well as the reduced costs are provided.
-- There is a number of options to adjust the solver.
+- There is a large number of options to adjust the solver.
 - GLPK is capable of solving integer or mixed linear programs, which
 is probably the crucial difference to a pure simplex implementation.
 
+It's my second activity on Octave's GLPK interface.
+Some time ago I managed to connect Perl's [PDL}(https://pdl.perl.org/)
+to GLPK in the very same manner.
+See [`PDL::Opt::GLPK`](https://github.com/jo-37/pdl-opt-glpk).
+Actually, the PDL integration was easy to adopt to J.
 # Installation
+The installation of `math/glpk` requires some manual steps on all platforms.
 ## Prerequisites
 
-Install the GLPK library and development files from [source](https://www.gnu.org/software/glpk/) or using your system's package manager.
-(On Debian Linux: libglpk40 and libglpk-dev)
+Install the GLPK library and development files from [source](https://www.gnu.org/software/glpk/) or use your system's package manager.
+
+For Debian Linux, the packages are named `libglpk40` and `libglpk-dev`.
+Packages for other distributions, as well as Windows or Mac packages seem to be available.
 
 ## Install J addon
 Use the J installer
