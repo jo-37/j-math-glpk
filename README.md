@@ -5,10 +5,11 @@ J interface to the GNU Linear Programming Kit
 This is an interface from J to the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) (GLPK) library.
 It uses an implementation from [GNU Octave](https://octave.org/) to orchestrate all actions that are required to solve an (integer, mixed) linear program with a single call.
 
-Consider using the addon `math/simplexnr` - which is part of the addons library - before trying to install `math/glpk`.
-For a standard linear program, `math/simplexnr` will probably be the better choice (unless `math/glpk` has already been installed).
+Consider using the addon
+[`math/misc/simplexnr`](https://code.jsoftware.com/wiki/Addons/math/misc#simplexnr) - which is part of the addons library - before trying to install `math/glpk`.
+For a standard linear program, `simplexnr` will probably be the better choice (unless `math/glpk` has already been installed).
 
-Benefits from using `math/glpk` over `math/simplexnr` are:
+Benefits from using `glpk` over `simplexnr` are:
 
 - The variables' ranges are specified separately.
 This does not add any functionality, as the ranges may be expressed as constraints as well.
