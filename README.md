@@ -5,17 +5,18 @@ J interface to the GNU Linear Programming Kit
 This is an interface from J to the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) (GLPK) library.
 It uses an implementation from [GNU Octave](https://octave.org/) to orchestrate all actions that are required to solve an (integer, mixed) linear program with a single function call.
 
-For a standard linear program, the addon `math/simplexnr` may be used as well.
+The addon `math/simplexnr` is part of the addons library and is easier to be used.
+For a standard linear program, `simplexnr` is probably a better choice.
 
 Benefits from using `math/glpk` over `math/simplexnr` are:
 
 - The variables' ranges are specified separately.
-This does not add any functionality as the ranges may be expressed as constraints as well.
+This does not add any functionality, as the ranges may be expressed as constraints as well.
 In some cases it _may_ make a problem description simpler.
 - The solution of the dual problem as well as the reduced costs are provided.
 - There is a number of options to adjust the solver.
-- GLPK is capable of solving integer or mixed linear programs as well.
-This is probably the crucial difference to a pure simplex implementation.
+- GLPK is capable of solving integer or mixed linear programs, which
+is probably the crucial difference to a pure simplex implementation.
 
 # Installation
 ## Prerequisites
@@ -38,6 +39,8 @@ git clone https://github.com/jo-37/j-math-glpk.git
 ## Build the Interface
 Go to the `src` folder in the downloaded repository and compile/link the wrapper library.
 Then copy the generated library to J's `addons/math/glpk` folder.
+
+The last step may require superuser/administrator privileges.
 
 ### Linux
 
@@ -76,8 +79,6 @@ cmake --build build --config Release
 cp 'build\glpwrap.dll' '<J_BASE_DIR>\math\glpk'
 ```
 
-The resulting DLL will be located at `build/glpkwrap.dll`.
-
 ### macOS
 **!!Untested!!**
 #### Requirements:
@@ -102,9 +103,6 @@ cmake -S . -B build \
 cmake --build build
 cp build/libglpkwrap.dylib <J_BASE_DIR>/addons/math/glpk/
 ```
-
-The resulting dynamic library will be located at `build/libglpkwrap.dylib`.
-
 
 # Usage
 Solve a linear program using the GNU GLPK library.
@@ -157,23 +155,23 @@ coinsert 'glpk'
     Each element of the array may be one of the following
     values
 
-    - 1 (GLP\_FR)
+    - 1 (`GLP_FR`)
 
         A free (unbounded) constraint (the constraint is ignored).
 
-    - 2 (GLP\_LO)
+    - 2 (`GLP_LO`)
 
         An inequality constraint with a lower bound.
 
-    - 3 (GLP\_UP)
+    - 3 (`GLP_UP`)
 
         An inequality constraint with an upper bound.
 
-    - 4 (GLP\_DB)
+    - 4 (`GLP_DB`)
 
         An inequality constraint with equal lower and upper bounds.
 
-    - 5 (GLP\_FX)
+    - 5 (`GLP_FX`)
 
         An equality constraint.
 
@@ -181,29 +179,29 @@ coinsert 'glpk'
 
     A n-sized list containing the types of the variables.
 
-    - 1 (GLP\_CV)
+    - 1 (`GLP_CV`)
 
         A continuous variable.
 
-    - 2 (GLP\_IV)
+    - 2 (`GLP_IV`)
 
         An integer variable.
 
-    - 3 (GLP\_BV)
+    - 3 (`GLP_BV`)
 
         A binary variable.
         Lower and upper bound are ignored and set to zero resp. one.
 
-These lists are forced to the size defined by the matrix a.
-Longer lists are truncated and shorter lists are extended (cycled).
+These lists are forced to the size defined by the matrix `a`.
+Longer lists are truncated and shorter lists are extended (cyclic).
 A single value may be provided if all elements of a list shall have the same value.
 
 - sense
-    - 1 (GLP\_MIN)
+    - 1 (`GLP_MIN`)
 
         Minimize the objective function.
 
-    - 2 (GLP\_MAX)
+    - 2 (`GLP_MAX`)
 
         Maximize the objective function.
 
@@ -221,23 +219,23 @@ A single value may be provided if all elements of a list shall have the same val
 
         Level of messages output by solver routines:
 
-        - 0 (GLP\_MSG\_OFF)
+        - 0 (`GLP_MSG_OFF`)
 
             No output.
 
-        - 1 (GLP\_MSG\_ERR)
+        - 1 (`GLP_MSG_ERR`)
 
             Error and warning messages only.
 
-        - 2 (GLP\_MSG\_ON)
+        - 2 (`GLP_MSG_ON`)
 
             Normal output.
 
-        - 3 (GLP\_MSG\_ALL)
+        - 3 (`GLP_MSG_ALL`)
 
             Full output (includes informational messages).
 
-        - 4 (GLP\_MSG\_DBG)
+        - 4 (`GLP_MSG_DBG`)
 
             Debug output.
 
@@ -246,40 +244,39 @@ A single value may be provided if all elements of a list shall have the same val
         Scaling option. The values can be combined with the bitwise
         OR operator and may be the following:
 
-        - 1 (GLP\_SF\_GM)
+        - 1 (`GLP_SF_GM`)
 
             Geometric mean scaling.
 
-        - 16 (GLP\_SF\_EQ)
+        - 16 (`GLP_SF_EQ`)
 
             Equilibration scaling.
 
-        - 32 (GLP\_SF\_2N)
+        - 32 (`GLP_SF_2N`)
 
             Round scale factors to power of two.
 
-        - 64 (GLP\_SF\_SKIP)
+        - 64 (`GLP_SF_SKIP`)
 
             Skip if problem is well scaled.
 
-        Alternatively, a value of 128 (GLP\_SF\_AUTO) may be also spec-
-        ified, in which case the routine chooses the scaling options
+        Alternatively, a value of 128 (`GLP_SF_AUTO`) may be also specified, in which case the routine chooses the scaling options
         automatically.
 
     - dual (default: 1)
 
         Simplex method option:
 
-        - 1 (GLP\_PRIMAL)
+        - 1 (`GLP_PRIMAL`)
 
             Use two-phase primal simplex.
 
-        - 2 (GLP\_DUALP)
+        - 2 (`GLP_DUALP`)
 
             Use two-phase dual simplex, and if it fails, switch
             to the primal simplex.
 
-        - 3 (GLP\_DUAL)
+        - 3 (`GLP_DUAL`)
 
             Use two-phase dual simplex.
 
@@ -287,11 +284,11 @@ A single value may be provided if all elements of a list shall have the same val
 
         Pricing option (for both primal and dual simplex):
 
-        - 0x11 (GLP\_PT\_STD)
+        - 0x11 (`GLP_PT_STD`)
 
             Textbook pricing.
 
-        - 0x22 (GLP\_PT\_PSE)
+        - 0x22 (`GLP_PT_PSE`)
 
             Steepest edge pricing.
 
@@ -311,23 +308,23 @@ A single value may be provided if all elements of a list shall have the same val
 
         Branching technique option (for MIP only):
 
-        - 1 (GLP\_BR\_FFV)
+        - 1 (`GLP_BR_FFV`)
 
             First fractional variable.
 
-        - 2 (GLP\_BR\_LFV)
+        - 2 (`GLP_BR_LFV`)
 
             Last fractional variable.
 
-        - 3 (GLP\_BR\_MFV)
+        - 3 (`GLP_BR_MFV`)
 
             Most fractional variable.
 
-        - 4 (GLP\_BR\_DTH)
+        - 4 (`GLP_BR_DTH`)
 
             Heuristic by Driebeck and Tomlin.
 
-        - 5 (GLP\_BR\_PCH)
+        - 5 (`GLP_BR_PCH`)
 
             Hybrid pseudocost heuristic.
 
@@ -335,19 +332,19 @@ A single value may be provided if all elements of a list shall have the same val
 
         Backtracking technique option (for MIP only):
 
-        - 1 (GLP\_BT\_DFS)
+        - 1 (`GLP_BT_DFS`)
 
             Depth first search.
 
-        - 2 (GLP\_BT\_BFS)
+        - 2 (`GLP_BT_BFS`)
 
             Breadth first search.
 
-        - 3 (GLP\_BT\_BLB)
+        - 3 (`GLP_BT_BLB`)
 
             Best local bound.
 
-        - 4 (GLP\_BT\_BPH)
+        - 4 (`GLP_BT_BPH`)
 
             Best projection heuristic.
 
@@ -369,15 +366,15 @@ A single value may be provided if all elements of a list shall have the same val
 
         Ratio test technique:
 
-        - 0x11 (GLP\_RT\_STD)
+        - 0x11 (`GLP_RT_STD`)
 
             Standard ("textbook").
 
-        - 0x22 (GLP\_RT\_HAR)
+        - 0x22 (`GLP_RT_HAR`)
 
             Harris' two-pass ratio test.
 
-        - 0x33 (GLP\_RT\_FLIP)
+        - 0x33 (`GLP_RT_FLIP`)
 
             long-step (flip-flop) ratio test
 
@@ -445,27 +442,27 @@ A single value may be provided if all elements of a list shall have the same val
 Output values:
 
 - status Status of the optimization.
-    - 1 (GLP\_UNDEF)
+    - 1 (`GLP_UNDEF`)
 
         Solution status is undefined.
 
-    - 2 (GLP\_FEAS)
+    - 2 (`GLP_FEAS`)
 
         Solution is feasible.
 
-    - 3 (GLP\_INFEAS)
+    - 3 (`GLP_INFEAS`)
 
         Solution is infeasible.
 
-    - 4 (GLP\_NOFEAS)
+    - 4 (`GLP_NOFEAS`)
 
         Problem has no feasible solution.
 
-    - 5 (GLP\_OPT)
+    - 5 (`GLP_OPT`)
 
         Solution is optimal.
 
-    - 6 (GLP\_UNBND)
+    - 6 (`GLP_UNBND`)
 
         Problem has no unbounded solution.
 
@@ -485,6 +482,7 @@ Output values:
 
     Reduced costs.
 
+All above used symbolic constants are defined in the `glpk` locale.
 
 # EXAMPLES
 
