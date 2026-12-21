@@ -7,7 +7,7 @@ case. 'Darwin' do. lib =. 'libglpkwrap.dynlib'
 case. 'Win' do. lib =. 'glpkwrap.dll'
 case. do. lib =. 'libglpkwrap.so'
 end.
-libglpkwrap =. 15!:20 jpath '~addons/math/', lib
+libglpkwrap =. 15!:20 jpath '~addons/math/glpk', lib
 if. 0 = libglpkwrap do.
 sminfo 'glpkwrap library not found'
 end.
