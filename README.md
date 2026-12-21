@@ -3,7 +3,19 @@
 J interface to the GNU Linear Programming Kit
 # Introduction
 This is an interface from J to the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) (GLPK) library.
-It uses an implementation from [GNU Octave](https://octave.org/) to orchestrate all the required actions to solve an (integer, mixed) linear program with a single function call.
+It uses an implementation from [GNU Octave](https://octave.org/) to orchestrate all actions that are required to solve an (integer, mixed) linear program with a single function call.
+
+For a standard linear program, the addon `math/simplexnr` may be used as well.
+
+Benefits from using `math/glpk` over `math/simplexnr` are:
+
+- The variables' ranges are specified separately.
+This does not add any functionality as the ranges may be expressed as constraints as well.
+In some cases it _may_ make a problem description simpler.
+- The solution of the dual problem as well as the reduced costs are provided.
+- There is a number of options to adjust the solver.
+- GLPK is capable of solving integer or mixed linear programs as well.
+This is probably the crucial difference to a pure simplex implementation.
 
 # Installation
 ## Prerequisites
@@ -11,28 +23,34 @@ It uses an implementation from [GNU Octave](https://octave.org/) to orchestrate 
 Install the GLPK library and development files from [source](https://www.gnu.org/software/glpk/) or using your system's package manager.
 (On Debian Linux: libglpk40 and libglpk-dev)
 
+## Install J addon
+Use the J installer
+```j
+install 'github:jo-37/j-math-glpk'
+```
+This installs the J script only.
+The following steps are required nonetheless.
 ## Download
 Get `math/glpk` from GitHub:
 ```sh
 git clone https://github.com/jo-37/j-math-glpk.git
 ```
-## Compile Interface
+## Build the Interface
 Go to the `src` folder in the downloaded repository and compile/link the wrapper library.
-Then copy the generated library to the `addons/math` folder.
-## Building from source
+Then copy the generated library to J's `addons/math/glpk` folder.
 
 ### Linux
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
+cp build/libglpkwrap.so <J_BASE_DIR>/addons/math/glpk/
 ```
 or simply:
 ```bash
 gcc -shared -o libglpkwrap.so glpk_aoi.c -lglpk
+cp libglpkwrap.so <J_BASE_DIR>/addons/math/glpk/
 ```
-The resulting shared library will be named `libglpk.so`.
-
 
 ### Windows
 **!!Untested!!**
@@ -47,6 +65,7 @@ Using Visual Studio (MSVC):
 ```powershell
 cmake -S . -B build
 cmake --build build --config Release
+cp 'build\glpwrap.dll' '<J_BASE_DIR>\math\glpk'
 ```
 
 Using MinGW-w64:
@@ -54,16 +73,17 @@ Using MinGW-w64:
 ```bash
 cmake -S . -B build -G "MinGW Makefiles"
 cmake --build build --config Release
+cp 'build\glpwrap.dll' '<J_BASE_DIR>\math\glpk'
 ```
 
-The resulting DLL will be located in the build directory.
+The resulting DLL will be located at `build/glpkwrap.dll`.
 
 ### macOS
 **!!Untested!!**
 #### Requirements:
 - Xcode Command Line Tools
 - CMake 3.16 or newer
-- The development package for `baz` (e.g. installed via Homebrew)
+- The development package for `glpk`
 
 Install the build tools if necessary:
 
@@ -80,16 +100,11 @@ cmake -S . -B build \
     -DCMAKE_PREFIX_PATH="$(brew --prefix)"
 
 cmake --build build
+cp build/libglpkwrap.dylib <J_BASE_DIR>/addons/math/glpk/
 ```
 
 The resulting dynamic library will be located at `build/libglpkwrap.dylib`.
 
-## Install J addon
-Use the J installer
-```j
-install 'github:jo-37/j-math-glpk'
-```
-or manually copy `glpk.ijs` into the `addons/math` folder.
 
 # Usage
 Solve a linear program using the GNU GLPK library.
@@ -179,7 +194,7 @@ coinsert 'glpk'
         A binary variable.
         Lower and upper bound are ignored and set to zero resp. one.
 
-Lists are forced to the size defined by the matrix a.
+These lists are forced to the size defined by the matrix a.
 Longer lists are truncated and shorter lists are extended (cycled).
 A single value may be provided if all elements of a list shall have the same value.
 
@@ -468,7 +483,7 @@ Output values:
 
 - redcost
 
-    Reduced Costs.
+    Reduced costs.
 
 
 # EXAMPLES
@@ -502,7 +517,7 @@ Copyright 2026 Jörg Sommrey
 
 This library is free software; you may redistribute it and/or
 modify it under the terms of the GNU GENERAL PUBLIC LICENSE Version 3.
-See COPYING.
+See LICENSE.
 
 # SEE ALSO
 
