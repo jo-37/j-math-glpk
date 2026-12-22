@@ -141,8 +141,8 @@ outdly =. x 0 getparm_d 'outdly'
 tolbnd =. x 1e_7 getparm_d 'tolbnd'
 toldj =. x 1e_7 getparm_d 'toldj'
 tolpiv =. x 1e_10 getparm_d 'tolpiv'
-objll =. x _ getparm_d 'objll'
-objul =. x __ getparm_d 'objul'
+objll =. x __ getparm_d 'objll'
+objul =. x _ getparm_d 'objul'
 tolint =. x 1e_5 getparm_d 'tolint'
 tolobj =. x 1e_7 getparm_d 'tolobj'
 scale =. x GLP_SF_EQ getparm_d  'scale'
@@ -154,24 +154,24 @@ save_fn =. ,''
 
 params =. mema 128
 assert. * params
-(2 ic msglev) memw params,   0 4 2
-(2 ic dual) memw params,   4 4 2
-(2 ic price) memw params,   8 4 2
-(2 ic itlim) memw params,  12 4 2
-(2 ic outfrq) memw params,  16 4 2
-(2 ic branch) memw params,  20 4 2
-(2 ic btrack) memw params,  24 4 2
-(2 ic presol) memw params,  28 4 2
-(2 ic rtest) memw params,  32 4 2
-(2 ic tmlim) memw params,  36 4 2
-(2 ic outdly) memw params,  40 4 2
-(2 fc tolbnd) memw params,  48 8 2
-(2 fc toldj) memw params,  56 8 2
-(2 fc tolpiv) memw params,  64 8 2
-(2 fc objll) memw params,  72 8 2
-(2 fc objul) memw params,  80 8 2
-(2 fc tolint) memw params,  88 8 2
-(2 fc tolobj) memw params,  96 8 2
+(2 ic msglev) memw params, 0 4 2
+(2 ic dual) memw params, 4 4 2
+(2 ic price) memw params, 8 4 2
+(2 ic itlim) memw params, 12 4 2
+(2 ic outfrq) memw params, 16 4 2
+(2 ic branch) memw params, 20 4 2
+(2 ic btrack) memw params, 24 4 2
+(2 ic presol) memw params, 28 4 2
+(2 ic rtest) memw params, 32 4 2
+(2 ic tmlim) memw params, 36 4 2
+(2 ic outdly) memw params, 40 4 2
+(2 fc tolbnd) memw params, 48 8 2
+(2 fc toldj) memw params, 56 8 2
+(2 fc tolpiv) memw params, 64 8 2
+(2 fc objll) memw params, 72 8 2
+(2 fc objul) memw params, 80 8 2
+(2 fc tolint) memw params, 88 8 2
+(2 fc tolobj) memw params, 96 8 2
 (2 ic scale) memw params, 104 4 2
 (2 ic lpsolver) memw params, 108 4 2
 (2 ic save_pb) memw params, 112 4 2
