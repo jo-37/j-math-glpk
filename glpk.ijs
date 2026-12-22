@@ -3,7 +3,7 @@ cocurrent 'glpk'
 
 verb define ''
 select. UNAME
-case. 'Darwin' do. lib =. 'libglpkwrap.dynlib'
+case. 'Darwin' do. lib =. 'libglpkwrap.dylib'
 case. 'Win' do. lib =. 'glpkwrap.dll'
 case. do. lib =. 'libglpkwrap.so'
 end.
