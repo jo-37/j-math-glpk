@@ -18,11 +18,6 @@ In some cases it _may_ make a problem description simpler.
 - There is a large number of options to adjust the solver.
 - GLPK is capable of solving integer or mixed linear programs, which
 is probably the crucial difference to a pure simplex implementation.
-
-It's my second activity on reusing Octave's GLPK interface.
-Some time ago I managed to connect Perl's [PDL](https://pdl.perl.org/)
-to GLPK in the very same manner.
-See [`PDL::Opt::GLPK`](https://github.com/jo-37/pdl-opt-glpk).
 # Installation
 The installation of `math/glpk` requires some manual steps on all platforms.
 ## Prerequisites

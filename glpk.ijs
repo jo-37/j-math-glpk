@@ -114,6 +114,10 @@ time =. ,0.
 NB. get parameter or default
 getparm_d =. {{ (((<m) ,~ ]) {::~ (<y) i.~ [)/@|: x }}
 
+options =. ;:'msglev dual price itlim outfrq branch btrack presol rtest tmlim outdly tolbnd toldj tolpiv objll objul tolint tolobj scale lpsolver'
+if. * # x do.
+assert. options e.~ {. |: x
+end.
 INT_MAX =. 1 -~ 2 ^ 31
 msglev =. x GLP_MSG_ERR getparm_d 'msglev'
 assert. msglev e. GLP_MSG_OFF, GLP_MSG_ERR, GLP_MSG_ON, GLP_MSG_ALL, GLP_MSG_DBG
