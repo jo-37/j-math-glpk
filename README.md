@@ -125,7 +125,7 @@ In J:
 load 'math/glpk'
 coinsert 'glpk'
 
-'status xopt fopt lambda redcost' =: glpk c;a;b;lb;ub;ctype;vtype;sense
+'rc status xopt fopt lambda redcost' =: glpk c;a;b;lb;ub;ctype;vtype;sense
 ```
 
 ## Arguments
@@ -444,7 +444,13 @@ A single value may be provided if all elements of a list shall have the same val
 
 Output values:
 
-- status Status of the optimization.
+- rc
+
+    Solver return code. Use `glpker` to convert `rc` to a textual representation.
+
+- status
+
+    Status of the optimization.
     - 1 (`GLP_UNDEF`)
 
         Solution status is undefined.
@@ -504,12 +510,12 @@ to avoid a square matrix:
 ```
 The solution is straightforward:
 ```j
-  load 'math/glpk'
+   load 'math/glpk'
 
-  ]'status xopt fopt lambda redcost' =: ('msglev';2) glpk 10 6 4 1;(1 1 1 1 , 10 4 5 1 ,: 2 2 6 1);100 600 300; 2; 3; 0; _; 1
-┌─┬───────────────────┬───────┬──────────────────┬───────────────┐
-│5│33.3333 66.6667 0 0│733.333│3.33333 0.666667 0│0 0 _2.66667 _3│
-└─┴───────────────────┴───────┴──────────────────┴───────────────┘
+   ]'rc status xopt fopt lambda redcost' =: ('msglev';2) glpk 10 6 4 1;(1 1 1 1 , 10 4 5 1 ,: 2 2 6 1);100 600 300; 2; 3; 0; _; 1
+┌─┬─┬───────────────────┬───────┬──────────────────┬───────────────┐
+│0│5│33.3333 66.6667 0 0│733.333│3.33333 0.666667 0│0 0 _2.66667 _3│
+└─┴─┴───────────────────┴───────┴──────────────────┴───────────────┘
 ```
 
 # COPYRIGHT AND LICENSE

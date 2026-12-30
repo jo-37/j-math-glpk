@@ -80,7 +80,7 @@ NB. sense: MIN = 1, MAX = 2
 NB. ctype: FREE = 1, LO = 2, UP = 3, DB = 4, FX = 5
 NB. vartype: CV = 1, IV = 2, BV = 3
 NB. params: ('option1';'value1'),...,:('optionN';'valueN')
-NB. returns: status; xopt; fopt; lambda; redcost
+NB. returns: rc; status; xopt; fopt; lambda; redcost
 NB. status: UNDEF = 1, FEAS = 2, INFEAS = 3, NOFEAS = 4, OPT = 5, UNBND = 6
 glpk =: verb define
 (0 2 $ a:) glpk y
@@ -181,7 +181,29 @@ arg =. sense;m;n;c;nz;rn;cn;a;b;ctype;freelb;lb;freeub;ub;vartype;ismip;(<params
 ret =. glpk_def cd arg
 memf params
 
-assert. 0 = 0 {:: ret
+(0 20 18 19 21 22) { ret
+)
 
-(20 18 19 21 22) { ret
+NB. map rc to text
+glpker =: ] { [: cutopen (0 : 0)"_
+no error
+invalid basis
+singular matrix
+ill-conditioned matrix
+invalid bounds
+solver failed
+objective lower limit reached
+objective upper limit reached
+iteration limit exceeded
+time limit exceeded
+no primal feasible solution
+no dual feasible solution
+root LP optimum not provided
+search terminated by application
+relative mip gap tolerance reached
+no primal/dual feasible solution
+no convergence
+numerical instability
+invalid data
+result out of range
 )
