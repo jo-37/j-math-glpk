@@ -125,7 +125,7 @@ In J:
 load 'math/glpk'
 coinsert 'glpk'
 
-'rc status xopt fopt lambda redcost' =: glpk c;a;b;lb;ub;ctype;vtype;sense
+'rc status xopt fopt lambda redcost' =: glpk c;a;b;sense;ctype;lb;ub;vartype
 ```
 
 ## Arguments
@@ -143,13 +143,14 @@ coinsert 'glpk'
     A m-sized list containing the right-hand side value for each constraint
     in the constraint matrix.
 
-- lb
+- sense
+    - 1 (`GLP_MIN`)
 
-    A n-sized list containing the lower bound on each of the variables.
+        Minimize the objective function.
 
-- ub
+    - 2 (`GLP_MAX`)
 
-    A n-sized list containing the upper bound on each of the variables.
+        Maximize the objective function.
 
 - ctype
 
@@ -178,6 +179,14 @@ coinsert 'glpk'
 
         An equality constraint.
 
+- lb
+
+    A n-sized list containing the lower bound on each of the variables.
+
+- ub
+
+    A n-sized list containing the upper bound on each of the variables.
+
 - vartype
 
     A n-sized list containing the types of the variables.
@@ -195,18 +204,10 @@ coinsert 'glpk'
         A binary variable.
         Lower and upper bound are ignored and set to zero resp. one.
 
-These lists are forced to the size defined by the matrix `a`.
+List arguments are forced to a size defined by the shape of the matrix `a`.
 Longer lists are truncated and shorter lists are extended (cyclic).
 A single value may be provided if all elements of a list shall have the same value.
 
-- sense
-    - 1 (`GLP_MIN`)
-
-        Minimize the objective function.
-
-    - 2 (`GLP_MAX`)
-
-        Maximize the objective function.
 
 - param (optional left argument)
 
@@ -220,7 +221,7 @@ A single value may be provided if all elements of a list shall have the same val
 
     - msglev (default: 1)
 
-        Level of messages output by solver routines:
+        Level of messages output (to `stderr`) by solver routines:
 
         - 0 (`GLP_MSG_OFF`)
 
@@ -448,9 +449,18 @@ Output values:
 
     Solver return code. Use `glpker` to convert `rc` to a textual representation.
 
+- xopt
+
+    The optimizer (the value of the decision variables at the optimum).
+
+- fopt
+
+    The optimum value of the objective function.
+
 - status
 
     Status of the optimization.
+
     - 1 (`GLP_UNDEF`)
 
         Solution status is undefined.
@@ -474,14 +484,6 @@ Output values:
     - 6 (`GLP_UNBND`)
 
         Problem has no unbounded solution.
-
-- xopt
-
-    The optimizer (the value of the decision variables at the optimum).
-
-- fopt
-
-    The optimum value of the objective function.
 
 - lambda
 
@@ -511,11 +513,12 @@ to avoid a square matrix:
 The solution is straightforward:
 ```j
    load 'math/glpk'
+   coinsert 'glpk'
 
-   ]'rc status xopt fopt lambda redcost' =: ('msglev';2) glpk 10 6 4 1;(1 1 1 1 , 10 4 5 1 ,: 2 2 6 1);100 600 300; 2; 3; 0; _; 1
-┌─┬─┬───────────────────┬───────┬──────────────────┬───────────────┐
-│0│5│33.3333 66.6667 0 0│733.333│3.33333 0.666667 0│0 0 _2.66667 _3│
-└─┴─┴───────────────────┴───────┴──────────────────┴───────────────┘
+]'rc xopt fopt status lambda redcost' =: ('msglev';GLP_MSG_ALL) glpk 10 6 4 1; (1 1 1 1, 10 4 5 1 ,: 2 2 6 1); 100 600 300; GLP_MAX; GLP_UP; 0; _; GLP_CV
+┌─┬───────────────────┬───────┬─┬──────────────────┬───────────────┐
+│0│33.3333 66.6667 0 0│733.333│5│3.33333 0.666667 0│0 0 _2.66667 _3│
+└─┴───────────────────┴───────┴─┴──────────────────┴───────────────┘
 ```
 
 # COPYRIGHT AND LICENSE
