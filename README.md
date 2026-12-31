@@ -119,13 +119,13 @@ The LP can be of the form
       x >= LB
       x <= UB
 ```
+Additionally, the types of `x` may be restricted to integer or binary.
 
 In J:
 ```j
 load 'math/glpk'
-coinsert 'glpk'
 
-'rc status xopt fopt lambda redcost' =: glpk c;a;b;sense;ctype;lb;ub;vartype
+'rc status xopt fopt lambda redcost' =: glpk_glpk_ c;a;b;sense;ctype;lb;ub;vartype
 ```
 
 ## Arguments
